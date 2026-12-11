@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SRB Tech Inventory Test Report</title>
+<style>body{margin:0;background:#0f2854;color:#ecf6ff;font:16px/1.55 system-ui,sans-serif}main{max-width:730px;margin:auto;padding:2rem 1.25rem 3rem}h1{font-size:clamp(1.8rem,5vw,2.65rem);line-height:1.12}h2{font-size:1.1rem;margin:.2rem 0}a{color:#bae6fd}article,pre{border:1px solid #93c5fd63;background:#163565;padding:1rem;border-radius:.75rem;margin-top:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}.pass{color:#a7f3d0}</style></head>
+<body><main><a href="./#projects">Back to portfolio</a><h1>SRB Tech: inventory test report</h1>
+<p class="pass"><strong>3 of 3 checks passed</strong> · 11 December 2026</p>
+<p>Run with Chromium and Playwright against the React frontend, FastAPI backend, and isolated local MongoDB seeded with one sample product. Application source was unchanged; compatible backend dependencies were installed in a separate test environment. Tested <a href="https://github.com/bharadesanjana/SRB-Tech/commit/873b72755dd8ad20d8de6ec09b002b20adeed3ef">SRB Tech commit 873b727</a>.</p>
+<article><h2>1. Save a stock change and show low stock</h2><p>Changed the quantity from 12 to 8 using the inventory UI. The save returned HTTP 200, the persisted quantity read back as 8, the badge changed to Low Stock, and the stats endpoint reported one low-stock product.</p></article>
+<article><h2>2. Reject negative stock</h2><p>Sent a quantity of −1 to the product update endpoint. It returned HTTP 422, and a subsequent read still returned 8.</p></article>
+<article><h2>3. Retain the last saved quantity when saving fails</h2><p>Playwright intercepted one update and returned a test-only HTTP 503 to simulate an unavailable server. The browser displayed the save failure. Both the UI and the database-backed read retained 8; the attempted value of 6 never reached the server.</p></article>
+<h2 style="margin-top:1.5rem">Test output</h2><pre>PASS 1: UI updated stock 12 -> 8; PUT returned 200, database-backed read returned 8, badge showed Low Stock, API low-stock count was 1.
+PASS 2: Negative stock PUT returned 422; persisted quantity stayed at 8.
+PASS 3: A test-only 503 during a UI save showed a failure alert; the UI and database both retained 8.</pre>
+<p>Scope: these are local checks of the inventory update flow, not a production deployment, load, or security audit.</p></main></body></html>

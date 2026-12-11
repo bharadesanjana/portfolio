@@ -27,6 +27,13 @@
     .portfolio-cta { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.65rem 1rem; border-radius:.65rem; background:#bae6fd; color:#0f2854; font-weight:700; }
     .portfolio-cta:hover { background:#e0f2fe; }
     .portfolio-cta:focus-visible, .work-preview button:focus-visible { outline:2px solid #fef08a; outline-offset:4px; }
+    .portfolio-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:.65rem; }
+    .portfolio-cta-secondary { background:transparent; color:#e0f2fe; border:1px solid #93c5fd99; }
+    .portfolio-cta-secondary:hover { background:#1d4177; }
+    .architecture { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; margin:.45rem 0 0; padding:0; list-style:none; }
+    .architecture-node { display:inline-block; padding:.35rem .55rem; border:1px solid #93c5fd66; border-radius:.4rem; background:#173365; }
+    .case-checks { margin:.65rem 0 .75rem 1.15rem; padding:0; list-style:disc; }
+    .case-checks li { margin:.2rem 0; }
     #projects { scroll-margin-top:4rem; }
     .featured-work { border:1px solid #93c5fd66; background:#173365; }
     .featured-work h3 { color:#fff; }
@@ -85,11 +92,15 @@
     <p class="text-blue-200 text-sm mb-3 font-mono">Hi, I’m</p>
     <h1 class="text-5xl md:text-7xl font-bold mb-6">SANJANA BHARADE</h1>
     <p class="text-blue-100 text-lg mb-10">
-      Final-year Computer Science &amp; Engineering student at BITM <br>
+      Software Engineer · BE Computer Science &amp; Engineering, May 2027 <br>
       Full-Stack Developer | React, FastAPI &amp; SQL <br>
       Building web apps, APIs, and dashboards
     </p>
-    <a class="portfolio-cta" href="#projects">View Projects <span aria-hidden="true">&nbsp;↓</span></a>
+    <div class="portfolio-actions" aria-label="Career links">
+      <a class="portfolio-cta" href="#projects">View Projects <span aria-hidden="true">&nbsp;↓</span></a>
+      <a class="portfolio-cta portfolio-cta-secondary" href="./Sanjana-Bharade-Resume.pdf">Résumé (PDF)</a>
+      <a class="portfolio-cta portfolio-cta-secondary" href="https://github.com/bharadesanjana">GitHub</a>
+    </div>
   </div>
 </section>
 
@@ -112,8 +123,8 @@
 
         <p class="text-blue-100 text-lg leading-relaxed">
           My projects include a retail inventory dashboard and a hospital queue-management
-          app. I’m looking for software engineering and full-stack internships starting
-          January 2027.
+          app. I’m open to full-time software engineering roles after graduation in May 2027
+          and software internships from January 2027.
         </p>
       </div>
 
@@ -193,6 +204,24 @@
     <p class="case-line text-sm mb-3"><strong>How it works:</strong> The React inventory screen saves quantity changes through a FastAPI endpoint. When the request succeeds, it updates the product list using the returned record. The inventory view marks products with 1–10 units as low stock and shows zero separately as out of stock.</p>
     <p class="case-line text-sm mb-3"><a class="project-link" href="https://github.com/bharadesanjana/SRB-Tech/blob/873b72755dd8ad20d8de6ec09b002b20adeed3ef/frontend/src/hooks/useProducts.js">Inventory update code</a> · <a class="project-link" href="https://github.com/bharadesanjana/SRB-Tech/blob/873b72755dd8ad20d8de6ec09b002b20adeed3ef/backend/routes/products.py">FastAPI endpoint</a></p>
     <p class="case-line text-sm"><strong>What it does:</strong> Gives a retailer one place to review stock levels and spot products that need attention.</p>
+    <div class="work-preview case-line text-sm">
+      <strong>Inventory update architecture</strong>
+      <ol class="architecture" aria-label="Inventory update architecture">
+        <li class="architecture-node">React UI</li><li aria-hidden="true">→</li>
+        <li class="architecture-node">FastAPI REST API</li><li aria-hidden="true">→</li>
+        <li class="architecture-node">MongoDB</li>
+      </ol>
+      <small>The API returns the saved product. React uses that record to update the inventory table.</small>
+    </div>
+    <div class="work-preview case-line text-sm">
+      <strong>Inventory checks · 3 passed</strong>
+      <ul class="case-checks">
+        <li>Stock 12 → 8 persisted, and the low-stock count changed from 0 to 1.</li>
+        <li>Negative stock was rejected; the saved quantity stayed at 8.</li>
+        <li>A simulated HTTP 503 showed a save error and kept the last saved quantity visible.</li>
+      </ul>
+      <a class="project-link" href="./srb-tech-test-report.html">Read the test report and run output</a>
+    </div>
     <div class="work-preview">
       <strong>Watch the inventory update in SRB Tech</strong>
       <small>32-second recording of the actual React app connected to FastAPI and a local MongoDB database with sample inventory.</small>
