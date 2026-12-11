@@ -190,13 +190,14 @@
       React • FastAPI • MongoDB • Gemini API
     </p>
     <p class="case-line text-sm mb-3"><strong>My contribution:</strong> Connected the React interface to the FastAPI backend so the dashboard could display inventory data.</p>
-    <p class="case-line text-sm mb-3"><strong>How it’s built:</strong> A React inventory view calls FastAPI endpoints for product updates and statistics. MongoDB stores the product records.</p>
+    <p class="case-line text-sm mb-3"><strong>How it works:</strong> The React inventory screen saves quantity changes through a FastAPI endpoint. When the request succeeds, it updates the product list using the returned record. The inventory view marks products with 1–10 units as low stock and shows zero separately as out of stock.</p>
+    <p class="case-line text-sm mb-3"><a class="project-link" href="https://github.com/bharadesanjana/SRB-Tech/blob/873b72755dd8ad20d8de6ec09b002b20adeed3ef/frontend/src/hooks/useProducts.js">Inventory update code</a> · <a class="project-link" href="https://github.com/bharadesanjana/SRB-Tech/blob/873b72755dd8ad20d8de6ec09b002b20adeed3ef/backend/routes/products.py">FastAPI endpoint</a></p>
     <p class="case-line text-sm"><strong>What it does:</strong> Gives a retailer one place to review stock levels and spot products that need attention.</p>
     <div class="work-preview">
       <strong>Try the stock workflow</strong>
       <small>Interactive illustration with sample data. Not a live app recording.</small>
-      <output id="stock-preview" aria-live="polite">Notebook stock: 6. Restock threshold: 5. Status: In stock.</output>
-      <button id="stock-preview-button" type="button" aria-controls="stock-preview">Record a sample sale of 2</button>
+      <output id="stock-preview" aria-live="polite">Notebook stock: 12. Low-stock threshold: 10. Status: In stock.</output>
+      <button id="stock-preview-button" type="button" aria-controls="stock-preview">Change sample stock to 8</button>
     </div>
     <a href="https://github.com/bharadesanjana/SRB-Tech"
        target="_blank" rel="noopener noreferrer"
@@ -500,9 +501,9 @@
   stockDemoButton.addEventListener('click', () => {
     stockDemoSold = !stockDemoSold;
     stockDemoOutput.textContent = stockDemoSold
-      ? 'Notebook stock: 4. Restock threshold: 5. Status: Low stock.'
-      : 'Notebook stock: 6. Restock threshold: 5. Status: In stock.';
-    stockDemoButton.textContent = stockDemoSold ? 'Reset sample sale' : 'Record a sample sale of 2';
+      ? 'Notebook stock: 8. Low-stock threshold: 10. Status: Low stock.'
+      : 'Notebook stock: 12. Low-stock threshold: 10. Status: In stock.';
+    stockDemoButton.textContent = stockDemoSold ? 'Reset sample stock' : 'Change sample stock to 8';
   });
   let queueDemoStep = 0;
   const queueDemoButton = document.getElementById('queue-preview-button');
