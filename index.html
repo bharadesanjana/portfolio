@@ -194,10 +194,13 @@
     <p class="case-line text-sm mb-3"><a class="project-link" href="https://github.com/bharadesanjana/SRB-Tech/blob/873b72755dd8ad20d8de6ec09b002b20adeed3ef/frontend/src/hooks/useProducts.js">Inventory update code</a> · <a class="project-link" href="https://github.com/bharadesanjana/SRB-Tech/blob/873b72755dd8ad20d8de6ec09b002b20adeed3ef/backend/routes/products.py">FastAPI endpoint</a></p>
     <p class="case-line text-sm"><strong>What it does:</strong> Gives a retailer one place to review stock levels and spot products that need attention.</p>
     <div class="work-preview">
-      <strong>Try the stock workflow</strong>
-      <small>Interactive illustration with sample data. Not a live app recording.</small>
-      <output id="stock-preview" aria-live="polite">Notebook stock: 12. Low-stock threshold: 10. Status: In stock.</output>
-      <button id="stock-preview-button" type="button" aria-controls="stock-preview">Change sample stock to 8</button>
+      <strong>Watch the inventory update in SRB Tech</strong>
+      <small>32-second recording of the actual React app connected to FastAPI and a local MongoDB database with sample inventory.</small>
+      <video controls preload="metadata" playsinline class="mt-3 w-full rounded-lg" aria-label="SRB Tech inventory demo: stock changes from 12 to 8 and the item is marked low stock">
+        <source src="./srb-tech-inventory-demo.mp4" type="video/mp4">
+        <a class="project-link" href="./srb-tech-inventory-demo.mp4">Download the demo recording</a>
+      </video>
+      <p class="case-line text-sm mt-2">The recording shows a notebook’s stock change from 12 to 8. The app saves the update, marks the item Low Stock, and changes the inventory summary from zero low-stock products to one.</p>
     </div>
     <a href="https://github.com/bharadesanjana/SRB-Tech"
        target="_blank" rel="noopener noreferrer"
@@ -495,16 +498,6 @@
 
   document.querySelectorAll('.fade').forEach(el => observer.observe(el));
 
-  let stockDemoSold = false;
-  const stockDemoButton = document.getElementById('stock-preview-button');
-  const stockDemoOutput = document.getElementById('stock-preview');
-  stockDemoButton.addEventListener('click', () => {
-    stockDemoSold = !stockDemoSold;
-    stockDemoOutput.textContent = stockDemoSold
-      ? 'Notebook stock: 8. Low-stock threshold: 10. Status: Low stock.'
-      : 'Notebook stock: 12. Low-stock threshold: 10. Status: In stock.';
-    stockDemoButton.textContent = stockDemoSold ? 'Reset sample stock' : 'Change sample stock to 8';
-  });
   let queueDemoStep = 0;
   const queueDemoButton = document.getElementById('queue-preview-button');
   const queueDemoOutput = document.getElementById('queue-preview');
