@@ -24,6 +24,21 @@
   <style>
     html { scroll-behavior: smooth; }
 
+    .portfolio-cta { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.65rem 1rem; border-radius:.65rem; background:#bae6fd; color:#0f2854; font-weight:700; }
+    .portfolio-cta:hover { background:#e0f2fe; }
+    .portfolio-cta:focus-visible, .work-preview button:focus-visible { outline:2px solid #fef08a; outline-offset:4px; }
+    #projects { scroll-margin-top:4rem; }
+    .featured-work { border:1px solid #93c5fd66; background:#173365; }
+    .featured-work h3 { color:#fff; }
+    .featured-work .case-line { color:#e0f2fe; line-height:1.55; }
+    .featured-work .case-label { display:block; color:#bae6fd; font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; margin-bottom:.25rem; }
+    .work-preview { margin:1rem 0; padding:.9rem; border:1px solid #93c5fd66; border-radius:.75rem; background:#102750; }
+    .work-preview button { display:block; min-height:44px; margin-top:.65rem; padding:.4rem .8rem; border-radius:.45rem; background:#dbeafe; color:#102750; font-size:.85rem; font-weight:650; text-align:left; }
+    .work-preview output { display:block; color:#e0f2fe; margin-top:.6rem; font-size:.875rem; }
+    .work-preview small { display:block; color:#bfdbfe; margin:.3rem 0; }
+    #projects .project-link { color:#bae6fd; text-decoration:underline; text-underline-offset:.2em; }
+
+
     /* ===== ANIMATIONS ===== */
     .fade {
       opacity: 0;
@@ -74,6 +89,7 @@
       Full-Stack Developer | React, FastAPI &amp; SQL <br>
       Building web apps, APIs, and dashboards
     </p>
+    <a class="portfolio-cta" href="#projects">View Projects <span aria-hidden="true">&nbsp;↓</span></a>
   </div>
 </section>
 
@@ -154,95 +170,6 @@
 </section>
 
 
-<!-- CERTIFICATIONS -->
-<section id="certifications" class="py-24 px-6">
-  <div class="max-w-6xl mx-auto">
-
-    <h2 class="text-3xl font-bold text-center mb-12">
-      Certifications
-    </h2>
-
-    <!-- GRID CONTAINER -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-      <!-- MongoDB Python Developer Path -->
-      <div class="bg-dark-700 border border-dark-600 p-6 rounded-xl card">
-        <h3 class="text-lg font-semibold mb-2">
-          MongoDB Python Developer Path
-        </h3>
-        <p class="text-gray-400 text-sm mb-2">MongoDB, Inc.</p>
-        <p class="text-gray-500 text-sm mb-4">
-          Completed hands-on training on MongoDB fundamentals and Python-based integration.
-        </p>
-        <a href="./certificate_mongo.png" class="text-sm text-accent-400">View Certificate →</a>
-      </div>
-
-      <!-- SAP ABAP Internship -->
-      <div class="bg-dark-700 border border-dark-600 p-6 rounded-xl card">
-        <h3 class="text-lg font-semibold mb-2">
-          SAP ABAP Internship Certificate
-        </h3>
-        <p class="text-gray-400 text-sm mb-2">SAP / Internship Program</p>
-        <p class="text-gray-500 text-sm mb-4">
-          Hands-on experience in ABAP reports, ALV, and SAP data integration with Power BI.
-        </p>
-        <a href="./internship_certificate.jpeg" class="text-sm text-accent-400">View Certificate →</a>
-      </div>
-
-      <!-- Hackathon & Ideathon -->
-      <div class="bg-dark-700 border border-dark-600 p-6 rounded-xl card">
-        <h3 class="text-lg font-semibold mb-2">
-          Hackathon & Ideathon Selection
-        </h3>
-        <p class="text-gray-400 text-sm mb-2">National Level Event</p>
-        <p class="text-gray-500 text-sm mb-4">
-          Selected for ideation and problem-solving skills in competitive tech events.
-        </p>
-        <a href="./certificate_ideathon.png" class="text-sm text-accent-400">View Certificate →</a>
-      </div>
-
-      <!-- Code Bharat 2025 -->
-      <div class="bg-dark-700 border border-dark-600 p-6 rounded-xl card">
-        <h3 class="text-lg font-semibold mb-2">
-          Code Bharat 2025
-        </h3>
-        <p class="text-gray-400 text-sm mb-2">
-          Savishkar Karnataka North • IIT Dharwad
-        </p>
-        <p class="text-gray-500 text-sm mb-4">
-          Participated in a national-level coding event focused on problem-solving and
-          competitive programming.
-        </p>
-        <p class="text-xs text-gray-500 mb-3">
-          19–20 November 2025
-        </p>
-        <a href="./codebharat_hackthon.jpeg" class="text-sm text-accent-400">View Certificate →</a>
-      </div>
-
-      <!-- SQL Basics -->
-      <div class="bg-dark-700 border border-dark-600 p-6 rounded-xl card">
-        <h3 class="text-lg font-semibold mb-2">
-          SQL Basics
-        </h3>
-        <p class="text-gray-400 text-sm mb-2">
-          HackerRank Skill Certification
-        </p>
-        <p class="text-gray-500 text-sm mb-4">
-          Demonstrated proficiency in SQL fundamentals including queries, joins,
-          aggregations, and filtering.
-        </p>
-        <p class="text-xs text-gray-500 mb-3">
-          Earned on: 07 Aug 2025
-        </p>
-        <a href="./certificate_sql.png" class="text-sm text-accent-400">View Certificate →</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-
 <!-- PROJECTS -->
  <section id="projects" class="py-24 px-6 bg-dark-800/50">
   <div class="max-w-6xl mx-auto fade">
@@ -252,7 +179,8 @@
 <div class="grid md:grid-cols-2 gap-8">
 
   <!-- SRB Tech -->
-  <div class="bg-dark-700 p-6 rounded-xl card fade">
+  <div class="featured-work p-6 rounded-xl card fade">
+    <p class="case-label">Featured project · Full-stack</p>
     <h3 class="text-xl font-semibold mb-3">SRB Tech – Retail Operations Dashboard</h3>
     <p class="text-gray-400 text-sm mb-4">
       A dashboard for small retailers to track inventory, see low-stock alerts,
@@ -261,9 +189,17 @@
     <p class="text-sm text-accent-400 mb-3">
       React • FastAPI • MongoDB • Gemini API
     </p>
+    <p class="case-line text-sm mb-3"><strong>My contribution:</strong> Connected the React interface to the FastAPI backend so the dashboard could display inventory data.</p>
+    <p class="case-line text-sm"><strong>What it does:</strong> Gives a retailer one place to review stock levels and spot products that need attention.</p>
+    <div class="work-preview">
+      <strong>Try the stock workflow</strong>
+      <small>Interactive illustration with sample data. Not a live app recording.</small>
+      <output id="stock-preview" aria-live="polite">Notebook stock: 6. Restock threshold: 5. Status: In stock.</output>
+      <button id="stock-preview-button" type="button" aria-controls="stock-preview">Record a sample sale of 2</button>
+    </div>
     <a href="https://github.com/bharadesanjana/SRB-Tech"
        target="_blank" rel="noopener noreferrer"
-       class="inline-flex items-center gap-2 text-sm hover:text-accent-400">
+       class="inline-flex items-center gap-2 text-sm project-link">
       <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38
         .6.11.82-.26.82-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42
@@ -291,7 +227,8 @@
   </div>
 
   <!-- HealthBook Token -->
-  <div class="bg-dark-700 p-6 rounded-xl card fade">
+  <div class="featured-work p-6 rounded-xl card fade">
+    <p class="case-label">Featured project · Queue management</p>
     <h3 class="text-xl font-semibold mb-3">HealthBook Token System</h3>
     <p class="text-gray-400 text-sm mb-4">
       Hospital queue-management app where patients can book a token and see estimated
@@ -300,9 +237,17 @@
     <p class="text-sm text-accent-400 mb-3">
       React • TypeScript • FastAPI • SQLite
     </p>
+    <p class="case-line text-sm mb-3"><strong>Patient flow:</strong> Book a token and follow the queue. <strong>Staff flow:</strong> Call the next patient.</p>
+    <p class="case-line text-sm">The repo includes a FastAPI and SQLite backend. Its frontend demo uses a mock service by default.</p>
+    <div class="work-preview">
+      <strong>Try the patient and staff flow</strong>
+      <small>Interactive illustration with sample data. No real patients or backend calls.</small>
+      <output id="queue-preview" aria-live="polite">Patient: No token booked. Staff: Queue empty.</output>
+      <button id="queue-preview-button" type="button" aria-controls="queue-preview">Book a sample token</button>
+    </div>
     <a href="https://github.com/bharadesanjana/healthbook-token"
        target="_blank"
-       class="inline-flex items-center gap-2 text-sm hover:text-accent-400">
+       class="inline-flex items-center gap-2 text-sm project-link">
       <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38
         .6.11.82-.26.82-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42
@@ -329,6 +274,9 @@
     </a>
   </div>
 
+</div>
+<h3 class="text-2xl font-semibold mt-12 mb-6">More Projects</h3>
+<div class="grid md:grid-cols-2 gap-8">
   <!-- MIRA – Online Assessment Platform -->
   <div class="bg-dark-700 p-6 rounded-xl card fade">
     <h3 class="text-xl font-semibold mb-3">MIRA – Online Assessment Platform</h3>
@@ -421,6 +369,96 @@
   </div>
 
 </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <h2 class="text-3xl font-bold text-center mb-12">
+      Certifications
+    </h2>
+
+    <!-- GRID CONTAINER -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- MongoDB Python Developer Path -->
+      <div class="bg-dark-700 border border-dark-600 p-6 rounded-xl card">
+        <h3 class="text-lg font-semibold mb-2">
+          MongoDB Python Developer Path
+        </h3>
+        <p class="text-gray-400 text-sm mb-2">MongoDB, Inc.</p>
+        <p class="text-gray-500 text-sm mb-4">
+          Completed hands-on training on MongoDB fundamentals and Python-based integration.
+        </p>
+        <a href="./certificate_mongo.png" class="text-sm text-accent-400">View Certificate →</a>
+      </div>
+
+      <!-- SAP ABAP Internship -->
+      <div class="bg-dark-700 border border-dark-600 p-6 rounded-xl card">
+        <h3 class="text-lg font-semibold mb-2">
+          SAP ABAP Internship Certificate
+        </h3>
+        <p class="text-gray-400 text-sm mb-2">SAP / Internship Program</p>
+        <p class="text-gray-500 text-sm mb-4">
+          Hands-on experience in ABAP reports, ALV, and SAP data integration with Power BI.
+        </p>
+        <a href="./internship_certificate.jpeg" class="text-sm text-accent-400">View Certificate →</a>
+      </div>
+
+      <!-- Hackathon & Ideathon -->
+      <div class="bg-dark-700 border border-dark-600 p-6 rounded-xl card">
+        <h3 class="text-lg font-semibold mb-2">
+          Hackathon & Ideathon Selection
+        </h3>
+        <p class="text-gray-400 text-sm mb-2">National Level Event</p>
+        <p class="text-gray-500 text-sm mb-4">
+          Selected for ideation and problem-solving skills in competitive tech events.
+        </p>
+        <a href="./certificate_ideathon.png" class="text-sm text-accent-400">View Certificate →</a>
+      </div>
+
+      <!-- Code Bharat 2025 -->
+      <div class="bg-dark-700 border border-dark-600 p-6 rounded-xl card">
+        <h3 class="text-lg font-semibold mb-2">
+          Code Bharat 2025
+        </h3>
+        <p class="text-gray-400 text-sm mb-2">
+          Savishkar Karnataka North • IIT Dharwad
+        </p>
+        <p class="text-gray-500 text-sm mb-4">
+          Participated in a national-level coding event focused on problem-solving and
+          competitive programming.
+        </p>
+        <p class="text-xs text-gray-500 mb-3">
+          19–20 November 2025
+        </p>
+        <a href="./codebharat_hackthon.jpeg" class="text-sm text-accent-400">View Certificate →</a>
+      </div>
+
+      <!-- SQL Basics -->
+      <div class="bg-dark-700 border border-dark-600 p-6 rounded-xl card">
+        <h3 class="text-lg font-semibold mb-2">
+          SQL Basics
+        </h3>
+        <p class="text-gray-400 text-sm mb-2">
+          HackerRank Skill Certification
+        </p>
+        <p class="text-gray-500 text-sm mb-4">
+          Demonstrated proficiency in SQL fundamentals including queries, joins,
+          aggregations, and filtering.
+        </p>
+        <p class="text-xs text-gray-500 mb-3">
+          Earned on: 07 Aug 2025
+        </p>
+        <a href="./certificate_sql.png" class="text-sm text-accent-400">View Certificate →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 
 
 <!-- EXPERIENCE -->
@@ -541,6 +579,30 @@
   }, { threshold: 0.15 });
 
   document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+
+  let stockDemoSold = false;
+  const stockDemoButton = document.getElementById('stock-preview-button');
+  const stockDemoOutput = document.getElementById('stock-preview');
+  stockDemoButton.addEventListener('click', () => {
+    stockDemoSold = !stockDemoSold;
+    stockDemoOutput.textContent = stockDemoSold
+      ? 'Notebook stock: 4. Restock threshold: 5. Status: Low stock.'
+      : 'Notebook stock: 6. Restock threshold: 5. Status: In stock.';
+    stockDemoButton.textContent = stockDemoSold ? 'Reset sample sale' : 'Record a sample sale of 2';
+  });
+  let queueDemoStep = 0;
+  const queueDemoButton = document.getElementById('queue-preview-button');
+  const queueDemoOutput = document.getElementById('queue-preview');
+  const queueDemoStates = [
+    ['Patient: No token booked. Staff: Queue empty.', 'Book a sample token'],
+    ['Patient: Token A01 booked. Staff: A01 is waiting.', 'Call next patient as staff'],
+    ['Staff: A01 called. Patient: It’s your turn.', 'Reset sample queue']
+  ];
+  queueDemoButton.addEventListener('click', () => {
+    queueDemoStep = (queueDemoStep + 1) % queueDemoStates.length;
+    [queueDemoOutput.textContent, queueDemoButton.textContent] = queueDemoStates[queueDemoStep];
+  });
+
 </script>
 
 </body>
